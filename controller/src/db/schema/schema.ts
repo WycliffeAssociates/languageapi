@@ -132,6 +132,7 @@ export const content = pgTable(
     createdOn: timestamp("created_on", {mode: "string"}),
     modifiedOn: timestamp("modified_on", {mode: "string"}),
     level: varchar("level"),
+    license: text("license"),
   },
   (table) => [
     uniqueIndex("name_namespace_idx").on(table.name, table.namespace),

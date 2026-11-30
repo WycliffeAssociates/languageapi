@@ -45,6 +45,7 @@ select_permissions:
         - id
         - language_id
         - level
+        - license
         - modified_on
         - name
         - namespace
