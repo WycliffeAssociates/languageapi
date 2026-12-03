@@ -78,7 +78,7 @@
         },
         "license": {
           "name": "license",
-          "type": "text",
+          "type": "varchar",
           "primaryKey": false,
           "notNull": false
         }

@@ -1,1 +1,1 @@
-ALTER TABLE "content" ADD COLUMN "license" text;
+ALTER TABLE "content" ADD COLUMN "license" varchar;
