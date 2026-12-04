@@ -165,7 +165,8 @@ export async function handlePost(
         onConflictDoUpdateArgs: {
           // need to see that if we try to update the same name/namespace that it is indeed an upsert so the cuids don't change.
           target: [schema.content.name, schema.content.namespace],
-          set: onConflictSetAllFieldsToSqlExcluded(schema.content),
+          // license is owned by the renderings bus; a PORT sync must not wipe it.
+          set: onConflictSetAllFieldsToSqlExcluded(schema.content, ["id", "license"]),
         },
       });
 

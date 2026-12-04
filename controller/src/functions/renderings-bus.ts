@@ -48,6 +48,7 @@ const renderingsSchema = z.object({
     return val;
   }),
   Titles: titlesSchema,
+  License: z.string().nullable().optional(),
 });
 
 export async function wacsSbRenderingsApi(message: unknown, context: InvocationContext) {
@@ -105,6 +106,9 @@ export async function wacsSbRenderingsApi(message: unknown, context: InvocationC
         if (parsed.ResourceName) {
           newContentPayload.title = parsed.ResourceName;
         }
+        if (parsed.License !== undefined) {
+          newContentPayload.license = parsed.License;
+        }
 
         const newContentRow: z.infer<typeof validators.contentPost> = [newContentPayload];
         const newRowRes = await handleContentPost(newContentRow, tx);
@@ -125,6 +129,8 @@ export async function wacsSbRenderingsApi(message: unknown, context: InvocationC
           payload: {
             // as needed: if wacs becomes source of truth over port for some items, or tracks some stuff that port doesn,'t can add that here
             title: parsed.ResourceName || null,
+            // Older SRP versions omit License; leave the column untouched then.
+            ...(parsed.License !== undefined && { license: parsed.License }),
           },
           handle: tx,
         });
