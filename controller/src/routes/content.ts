@@ -5,6 +5,7 @@ import {
 } from "@azure/functions";
 import {
   apiRouteHandlerArgs,
+  DbHandle,
   externalRouteType,
   genericErrShape,
 } from "../customTypes/types";
@@ -88,7 +89,10 @@ async function handlePostRequest<T extends TableConfig>({
   return result;
 }
 
-export async function handlePost(payload: unknown): Promise<HttpResponseInit> {
+export async function handlePost(
+  payload: unknown,
+  handle: DbHandle = db
+): Promise<HttpResponseInit> {
   const thisMethod = "post";
   let addlErrs: genericErrShape[] = [];
   let status = 200;
@@ -150,7 +154,7 @@ export async function handlePost(payload: unknown): Promise<HttpResponseInit> {
       }
     );
 
-    const transacted = await db.transaction(async (tx) => {
+    const transacted = await handle.transaction(async (tx) => {
       // Content must insert before git bc git entries have a fk on
       // not all content must have git id
       // git id is serial generated
@@ -161,7 +165,8 @@ export async function handlePost(payload: unknown): Promise<HttpResponseInit> {
         onConflictDoUpdateArgs: {
           // need to see that if we try to update the same name/namespace that it is indeed an upsert so the cuids don't change.
           target: [schema.content.name, schema.content.namespace],
-          set: onConflictSetAllFieldsToSqlExcluded(schema.content),
+          // license is owned by the renderings bus; a PORT sync must not wipe it.
+          set: onConflictSetAllFieldsToSqlExcluded(schema.content, ["id", "license"]),
         },
       });
 

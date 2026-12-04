@@ -17,6 +17,7 @@
     "getOpenApi": "pnpm exec ts-node ./src/docs/openApi.ts",
     "visualize": "pnpm drizzle-kit studio --verbose",
     "migrate": "pnpm exec ts-node ./src/migrate.ts",
+    "backfill-license": "pnpm exec ts-node ./src/db/scripts/backfillLicense.ts",
     "drop-migrations": "drizzle-kit drop"
   },
   "dependencies": {
